@@ -23,6 +23,8 @@ export const login = async (req, res) => {
       });
     }
     req.session.userId = user.id;
+    req.flash("success_msg", "Login success!");
+
     res.redirect("/users");
   } catch (error) {
     res.render("login", { title: "Login", error: "Something went wrong" });
@@ -43,8 +45,9 @@ export const register = async (req, res) => {
         error: "Email already exists",
       });
     }
-    await User.create({ name, email, password });
-    res.redirect("/login");
+    const user = await User.create({ name, email, password });
+    req.session.userId = user.id;
+    res.redirect("/users");
   } catch (error) {
     res.render("register", {
       title: "Register",

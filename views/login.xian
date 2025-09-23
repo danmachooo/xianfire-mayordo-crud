@@ -1,46 +1,57 @@
-{{ header }}
-<body class="bg-gray-50">
-  <div class="container mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold text-center mt-10">Login</h1>
-    {{#if error}}
-    <p class="text-red-500 text-center mt-4">{{ error }}</p>
-    {{/if}}
-    <form action="/login" method="POST" class="max-w-md mx-auto mt-6">
-      <div class="mb-4">
-        <label for="email" class="block text-sm font-medium text-gray-700"
-          >Email</label
+{{> header }}
+<body class="bg-neutral-50 text-neutral-900">
+  <div class="container mx-auto px-6 py-12">
+    <div
+      class="max-w-md mx-auto bg-white border border-neutral-200 rounded-xl shadow-sm p-6"
+    >
+      <h1 class="text-2xl font-semibold text-center">Login</h1>
+
+      {{#if error}}
+      <p class="text-red-500 text-center mt-4">{{ error }}</p>
+      {{/if}}
+
+      <form action="/login" method="POST" class="mt-6 space-y-5">
+        <div>
+          <label for="email" class="block text-sm font-medium text-neutral-700"
+            >Email</label
+          >
+          <input
+            type="email"
+            name="email"
+            id="email"
+            class="mt-1 block w-full rounded-md border border-neutral-300 px-3 py-2 shadow-sm focus:border-neutral-500 focus:ring-neutral-500"
+            required
+          />
+        </div>
+        <div>
+          <label
+            for="password"
+            class="block text-sm font-medium text-neutral-700"
+            >Password</label
+          >
+          <input
+            type="password"
+            name="password"
+            id="password"
+            class="mt-1 block w-full rounded-md border border-neutral-300 px-3 py-2 shadow-sm focus:border-neutral-500 focus:ring-neutral-500"
+            required
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full rounded-md bg-neutral-900 text-white py-2 hover:bg-neutral-800 transition"
         >
-        <input
-          type="email"
-          name="email"
-          id="email"
-          class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
-          required
-        />
-      </div>
-      <div class="mb-4">
-        <label for="password" class="block text-sm font-medium text-gray-700"
-          >Password</label
+          Login
+        </button>
+      </form>
+
+      <p class="text-center mt-6 text-sm text-neutral-600">
+        Don’t have an account?
+        <a href="/register" class="text-neutral-900 hover:underline"
+          >Register</a
         >
-        <input
-          type="password"
-          name="password"
-          id="password"
-          class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
-          required
-        />
-      </div>
-      <button
-        type="submit"
-        class="w-full bg-blue-600 text-white py-2 rounded-md"
-      >
-        Login
-      </button>
-    </form>
-    <p class="text-center mt-4">
-      Don't have an account?
-      <a href="/register" class="text-blue-600">Register</a>
-    </p>
+      </p>
+    </div>
   </div>
-  {{ footer }}
+  {{> footer }}
 </body>
